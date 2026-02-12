@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の自動車・輸送機器業界 完全網羅組織図</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Yu Gothic', 'Meiryo', sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        h1 { text-align: center; color: white; padding: 30px; font-size: 2.2em; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-bottom: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-left: 5px solid #3498db; padding-left: 15px; margin: 40px 0 20px 0; font-size: 1.8em; }
+        h3 { color: #34495e; margin: 25px 0 15px 0; font-size: 1.4em; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        .tier-section { margin: 30px 0; padding: 25px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .tier-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; color: white; font-weight: bold; font-size: 1.3em; }
+        .tier1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .tier2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .tier3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .tier4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .tier5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .tier6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .tier7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+        .company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin: 20px 0; }
+        .company-card { background: #fff; border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; transition: all 0.3s ease; cursor: pointer; }
+        .company-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); border-color: #3498db; }
+        .company-name { font-size: 1.2em; font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .company-info { display: flex; flex-direction: column; gap: 8px; font-size: 0.95em; }
+        .info-row { display: flex; align-items: flex-start; }
+        .info-label { font-weight: bold; color: #7f8c8d; min-width: 100px; }
+        .info-value { color: #2c3e50; flex: 1; }
+        .role-description { background: #ecf0f1; padding: 15px; border-radius: 5px; margin: 15px 0; font-size: 0.95em; line-height: 1.8; }
+        .statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .stat-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .stat-number { font-size: 2.5em; font-weight: bold; margin: 10px 0; }
+        .stat-label { font-size: 0.9em; opacity: 0.9; }
+        .contract-section { background: white; padding: 25px; border-radius: 10px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .contract-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; }
+        .contract-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        .contract-title { font-weight: bold; font-size: 1.1em; margin-bottom: 8px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+        .solution-card { background: #f8f9fa; border-left: 5px solid #27ae60; padding: 20px; margin: 15px 0; border-radius: 5px; }
+        .solution-title { font-size: 1.2em; font-weight: bold; color: #27ae60; margin-bottom: 10px; }
+        .challenge-item { background: #fff3cd; padding: 10px 15px; margin: 8px 0; border-radius: 5px; border-left: 3px solid #ffc107; }
+        .flow-section { background: white; padding: 25px; border-radius: 10px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .flow-step { display: flex; align-items: center; margin: 15px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #3498db; border-radius: 5px; }
+        .flow-number { background: #3498db; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0; }
+        .trend-box { background: #fff; border: 2px solid #e74c3c; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .trend-title { color: #e74c3c; font-size: 1.3em; font-weight: bold; margin-bottom: 15px; }
+        @media print { body { background: white; } .company-card, .tier-section { break-inside: avoid; } }
+        @media (max-width: 768px) { .company-grid { grid-template-columns: 1fr; } h1 { font-size: 1.8em; padding: 20px 10px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 日本の自動車・輸送機器業界<br>完全網羅組織図・相関図</h1>
+        
+        <div class="statistics">
+            <div class="stat-box">
+                <div class="stat-label">業界全体売上高</div>
+                <div class="stat-number">82兆円</div>
+                <div class="stat-label">(2024年度)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">関連産業雇用者数</div>
+                <div class="stat-number">558万人</div>
+                <div class="stat-label">(全産業の約1割)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">世界販売シェア</div>
+                <div class="stat-number">26%</div>
+                <div class="stat-label">(約2,400万台)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">輸出総額占有率</div>
+                <div class="stat-number">21.5%</div>
+                <div class="stat-label">(22兆円)</div>
+            </div>
+        </div>
+
+        <!-- 第1層: OEM -->
+        <div class="tier-section">
+            <div class="tier-header tier1">
+                <span>【第1層】完成車メーカー(OEM) - 業界の頂点</span>
+                <span>7社体制</span>
+            </div>
+            <div class="role-description">
+                <strong>業界での役割:</strong> 自動車の企画・設計・製造・販売を統括。サプライチェーン全体を管理し、品質基準・納期・価格を決定。系列部品メーカーへの発注権限を持ち、業界全体の方向性を決定。
+            </div>
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">トヨタ自動車株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">本社:</span><span class="info-value">愛知県豊田市</span></div>
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">約48兆円(2024年度)</span></div>
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">1,101万台(世界1位・5年連続)</span></div>
+                        <div class="info-row"><span class="info-label">営業利益:</span><span class="info-value">4.9兆円(利益率10.0%)</span></div>
+                        <div class="info-row"><span class="info-label">従業員数:</span><span class="info-value">約37万人</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">ハイブリッド車444万台。トヨタ生産方式で世界標準確立。系列約6,000社統括。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">本田技研工業株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">約21兆円</span></div>
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">372万台(世界8位)</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">二輪車世界1位。N-BOX国内販売1位(21万台)。中国市場苦戦(35%減)。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">日産自動車株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">約12兆円</span></div>
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">335万台(世界9位)</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">ルノー・日産・三菱アライアンス。ピーク時から243万台減。構造改革中。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">スズキ株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">324万台(世界10位)</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">軽自動車強み。インド市場トップシェア。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">マツダ株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">130万台</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">魂動デザイン・SKYACTIV技術。トヨタ5.05%出資。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">SUBARU株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">世界販売:</span><span class="info-value">93.6万台</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">水平対向エンジン・AWD。北米強み。トヨタ20%出資。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">三菱自動車工業株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">ルノー・日産アライアンス。PHEV技術。ASEAN苦戦。</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2層: Tier1 -->
+        <div class="tier-section">
+            <div class="tier-header tier2">
+                <span>【第2層】Tier1部品メーカー - 完成車直接納入</span>
+                <span>主要約50社</span>
+            </div>
+            <div class="role-description">
+                <strong>業界での役割:</strong> 完成車メーカーに直接部品納入。エンジン、トランスミッション、電装品など基幹部品製造。設計段階から参画、Tier2以下を管理。
+            </div>
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">株式会社デンソー</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">7.1兆円(世界2位)</span></div>
+                        <div class="info-row"><span class="info-label">営業利益:</span><span class="info-value">3,806億円</span></div>
+                        <div class="info-row"><span class="info-label">トヨタ依存:</span><span class="info-value">46.3%(比較的独立)</span></div>
+                        <div class="info-row"><span class="info-label">製品:</span><span class="info-value">エンジン制御、エアコン、電装品、QRコード、ADAS</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">株式会社アイシン</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">4.9兆円</span></div>
+                        <div class="info-row"><span class="info-label">製品:</span><span class="info-value">トランスミッション、ブレーキ、イーアクスル</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">2021年アイシン精機・AW統合。HV用TM 226万台(66%増)。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">株式会社豊田自動織機</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">3.8兆円</span></div>
+                        <div class="info-row"><span class="info-label">製品:</span><span class="info-value">コンプレッサー、産業車両、電池</span></div>
+                        <div class="info-row"><span class="info-label">特徴:</span><span class="info-value">トヨタグループ源流。RAV4生産。電池事業62%増。2024年エンジン認証不正。</span></div>
+                    </div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">ジェイテクト株式会社</div>
+                    <div class="company-info">
+                        <div class="info-row"><span class="info-label">売上高:</span><span class="info-value">1.9兆円</span></div>
+                        <div class="info-row"><span class="info-label">製品:</span><span class="info-value">EPS(世界トップクラス)、ベアリング、工作機械</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務プロセス -->
+        <h2>🔄 自動車製造・販売の業務プロセスフロー</h2>
+        <div class="flow-section">
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div><strong>企画・設計(OEM)</strong><br>新車企画→マーケット調査→デザイン設計→仕様策定→試作→走行試験</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div><strong>部品設計・試作(Tier1)</strong><br>OEM仕様受領→部品設計→試作→納品→フィードバック対応→Tier2発注</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div><strong>量産準備(全層)</strong><br>量産設計確定→ライン構築→金型製作→量産試作→品質承認→量産開始</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div><strong>製造(Tier3→2→1→OEM)</strong><br>素材調達→部品製造(Tier3)→組立(Tier2)→モジュール化(Tier1)→車体組立(OEM)</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div><strong>品質検査(OEM)</strong><br>完成検査→性能試験→出荷判定→認証取得→出荷準備</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">6</div>
+                <div><strong>物流・配送</strong><br>工場出荷→港湾集積→輸送(国内・輸出)→ディーラー着荷→在庫管理</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">7</div>
+                <div><strong>販売(ディーラー)</strong><br>展示→商談→見積→契約→登録手続→納車→アフターサービス</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">8</div>
+                <div><strong>金融サービス</strong><br>ローン審査→保険加入→リース契約→サブスク契約→支払管理</div>
+            </div>
+        </div>
+
+        <!-- 契約類型 -->
+        <h2>📄 業界で発生する主要契約書類型(網羅)</h2>
+        <div class="contract-section">
+            <h3>【OEM ⇔ Tier1間】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">1. 取引基本契約書</div>
+                    <div>継続的取引の基本条件を規定。品質基準・納期・支払条件・検査方法・違約金など。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">2. 部品供給契約書</div>
+                    <div>特定部品の供給義務・数量・価格・納入スケジュール。長期契約が多い。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">3. 個別発注書・注文請書</div>
+                    <div>基本契約下での個別発注。品名・数量・納期・価格を明記。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">4. 品質保証契約書</div>
+                    <div>品質基準・不良品対応・リコール時の責任分担・補償範囲。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">5. 支給材契約書</div>
+                    <div>OEMがTier1に材料支給する際の条件。有償/無償・数量・返却ルール。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">6. 金型賃貸借契約</div>
+                    <div>OEM保有金型をTier1に貸与。使用料・管理責任・返却条件。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">7. 開発委託契約書</div>
+                    <div>新部品の共同開発。費用分担・知的財産権の帰属・成果物の扱い。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">8. 秘密保持契約(NDA)</div>
+                    <div>設計図面・仕様書・コスト情報の機密保持。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">9. 知的財産権契約</div>
+                    <div>特許・実用新案・意匠の権利帰属・使用許諾・ロイヤルティ。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">10. コスト削減協力契約</div>
+                    <div>年次コストダウン目標・達成手法・インセンティブ。</div>
+                </div>
+            </div>
+
+            <h3>【Tier1 ⇔ Tier2/3間】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">11. 下請基本契約書</div>
+                    <div>下請法遵守前提。発注条件・支払条件(60日以内)・検査基準。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">12. 加工委託契約書</div>
+                    <div>プレス・切削・塗装などの委託加工。仕様・単価・納期。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">13. 継続的部品購買契約</div>
+                    <div>ボルト・ナット・ベアリングなど標準部品の継続購買。</div>
+                </div>
+            </div>
+
+            <h3>【OEM/Tier1 ⇔ 素材メーカー間】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">14. 鋼材供給契約書</div>
+                    <div>鉄鋼メーカーとの長期供給契約。材質・価格変動条項・納入計画。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">15. 樹脂材料供給契約</div>
+                    <div>化学メーカーとの樹脂原料供給。グレード・数量・価格。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">16. 電線・ハーネス供給契約</div>
+                    <div>住友電工等との長期契約。仕様・数量・品質基準。</div>
+                </div>
+            </div>
+
+            <h3>【OEM ⇔ ディーラー間】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">17. 特約店契約書</div>
+                    <div>ディーラーの基本契約。販売エリア・目標台数・リベート条件・ショールーム基準。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">18. 新車売買契約書</div>
+                    <div>OEMからディーラーへの新車卸売。車種・台数・卸値・納期。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">19. 販売奨励金契約</div>
+                    <div>目標達成時のリベート・インセンティブ条件。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">20. 保証サービス委託契約</div>
+                    <div>新車保証・リコール対応をディーラーが実施。作業費支払条件。</div>
+                </div>
+            </div>
+
+            <h3>【ディーラー ⇔ 顧客間】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">21. 新車売買契約書(注文書)</div>
+                    <div>顧客との販売契約。車種・グレード・オプション・価格・納期・登録手続。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">22. 中古車売買契約書</div>
+                    <div>中古車の現状販売契約。修復歴・走行距離・保証範囲。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">23. 車両下取契約書</div>
+                    <div>下取車両の査定・引取・名義変更手続。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">24. 整備・車検契約書</div>
+                    <div>定期点検・車検の作業内容・料金・保証。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">25. 板金・塗装契約書</div>
+                    <div>事故修理の見積・作業範囲・納期・保証。</div>
+                </div>
+            </div>
+
+            <h3>【金融サービス関連】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">26. 自動車ローン契約書</div>
+                    <div>トヨタファイナンス等との割賦販売契約。金利・返済期間・担保設定。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">27. 残価設定ローン契約</div>
+                    <div>3~5年後の残価保証付ローン。買取・返却・再ローンの選択肢。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">28. カーリース契約書</div>
+                    <div>オリックス自動車等とのリース。期間・月額・メンテナンス込/別・残価設定。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">29. サブスクリプション契約(KINTO等)</div>
+                    <div>月額定額で車両利用。保険・メンテ・税金込。解約条件。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">30. 自動車保険契約</div>
+                    <div>任意保険・自賠責保険。補償範囲・保険料・特約。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">31. メンテナンスパック契約</div>
+                    <div>定期点検・オイル交換等を定額パック化。期間・回数・対象作業。</div>
+                </div>
+            </div>
+
+            <h3>【その他の重要契約】</h3>
+            <div class="contract-grid">
+                <div class="contract-card">
+                    <div class="contract-title">32. 物流・運送契約書</div>
+                    <div>完成車・部品の輸送委託。運賃・保険・破損時責任。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">33. 倉庫保管契約書</div>
+                    <div>部品・完成車の保管委託。保管料・期間・温湿度管理。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">34. 廃棄物処理委託契約</div>
+                    <div>製造時の廃棄物・スクラップ処理。マニフェスト管理。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">35. 設備賃貸借契約</div>
+                    <div>製造設備のリース。リース料・保守・返却条件。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">36. ソフトウェアライセンス契約</div>
+                    <div>CAD・生産管理システム等の使用許諾。ライセンス料・サポート。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">37. 労働者派遣契約書</div>
+                    <div>製造ライン作業員の派遣。派遣料・期間・業務内容。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">38. M&A関連契約(株式譲渡等)</div>
+                    <div>企業買収・統合時。デューデリ・表明保証・クロージング条件。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">39. 業務提携契約書</div>
+                    <div>EV共同開発・販売提携等。役割分担・費用負担・成果配分。</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">40. 輸出入契約書</div>
+                    <div>海外向け完成車・部品輸出。インコタームズ・決済条件・関税。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- デジタル化による課題解決 -->
+        <h2>💡 電子契約・AI・管理サービスで解決できる課題</h2>
+        
+        <div class="solution-card">
+            <div class="solution-title">🔐 電子契約サービスで解決できる課題</div>
+            <div class="challenge-item"><strong>課題1:</strong> 取引基本契約・個別発注書の紙運用で、OEM-Tier1-Tier2間で契約締結に2~4週間。サプライチェーン全体で年間数万件の契約書が発生し、印刷・郵送・押印・保管に膨大なコスト。</div>
+            <div class="challenge-item"><strong>課題2:</strong> ディーラーと顧客間の新車売買契約書(注文書)が紙ベース。来店必須で契約締結に時間がかかり、DX推進の障壁。コロナ禍で非対面ニーズ高まる。</div>
+            <div class="challenge-item"><strong>課題3:</strong> 下請法対応で発注書・検収書の書面交付義務。Tier1がTier2/3に毎日数百~数千件の発注書を紙で郵送し、事務負担・郵送コスト・タイムラグが深刻。</div>
+            <div class="challenge-item"><strong>課題4:</strong> NDA・知的財産権契約が紙ベースで、複数社間の共同開発時に契約締結が遅延。設計情報の早期共有ができず開発スピード低下。</div>
+            <div class="challenge-item"><strong>課題5:</strong> 金融サービス(ローン・リース・サブスク契約)の申込が紙ベース。審査・契約締結に時間がかかり、顧客満足度低下。</div>
+            <div style="margin-top: 15px; padding: 15px; background: #d1ecf1; border-radius: 5px; border-left: 4px solid #0c5460; color: #0c5460;">
+                <strong>✅ 解決策:</strong> クラウドサイン・DocuSign等の電子契約で、契約締結時間を数日→数時間に短縮。年間コスト数千万~億円削減。リモート契約で顧客利便性向上。電子帳簿保存法対応で法的効力確保。
+            </div>
+        </div>
+
+        <div class="solution-card">
+            <div class="solution-title">🤖 契約書AIレビューツールで解決できる課題</div>
+            <div class="challenge-item"><strong>課題1:</strong> OEMの法務部門が、年間数千件のTier1との取引基本契約・部品供給契約を手動レビュー。弁護士・法務担当者の工数が膨大で、レビューに1件あたり2~5日かかる。</div>
+            <div class="challenge-item"><strong>課題2:</strong> Tier1の法務部門が、OEMから提示される契約書(OEM有利な条項)を精査するが、専門知識不足で不利な条項を見落とし。後々トラブルに。</div>
+            <div class="challenge-item"><strong>課題3:</strong> 品質保証契約・リコール時の責任分担条項が複雑で、リスク評価が属人的。契約書ごとに条件が異なり、一貫性欠く。</div>
+            <div class="challenge-item"><strong>課題4:</strong> M&A・業務提携時のDD(デューデリジェンス)で、過去の契約書数百~数千件を手動チェック。Change of Control条項・競業避止義務等の確認に膨大な時間。</div>
+            <div class="challenge-item"><strong>課題5:</strong> 海外子会社との契約書が英文・現地語で、日本本社の法務が内容を十分理解できず。準拠法・紛争解決条項のリスク見落とし。</div>
+            <div style="margin-top: 15px; padding: 15px; background: #d1ecf1; border-radius: 5px; border-left: 4px solid #0c5460; color: #0c5460;">
+                <strong>✅ 解決策:</strong> LegalForce・AI-CON Pro等のAIレビューで、契約書チェックを自動化。不利条項・リスク条項を数分で検出。レビュー時間を80%削減。過去契約との条件比較も瞬時。多言語対応でグローバル契約も安心。
+            </div>
+        </div>
+
+        <div class="solution-card">
+            <div class="solution-title">📁 契約書管理サービスで解決できる課題</div>
+            <div class="challenge-item"><strong>課題1:</strong> OEMが系列約6,000社と締結した契約書が、紙・PDF・Excel等バラバラに保管。必要時に契約書を探すのに数時間~数日。更新期限管理できず自動更新・失効リスク。</div>
+            <div class="challenge-item"><strong>課題2:</strong> Tier1が、OEM・Tier2・素材メーカー等数百社と締結した契約書の保管場所が不明。担当者退職時に契約内容が分からなくなる。監査時に契約書を提出できない。</div>
+            <div class="challenge-item"><strong>課題3:</strong> ディーラーが、顧客との新車・中古車売買契約書を紙で保管。倉庫が契約書で埋まり、検索不可能。個人情報保護法対応で適切な廃棄もできず。</div>
+            <div class="challenge-item"><strong>課題4:</strong> 金融サービス会社が、ローン・リース契約書を紙で保管。契約件数が年間数万~数十万件で、保管スペース・管理コストが膨大。債権管理・督促時に契約書確認に時間。</div>
+            <div class="challenge-item"><strong>課題5:</strong> コンプライアンス監査・内部統制で、契約書の一覧化・棚卸が必要だが、全社の契約書を把握できていない。下請法違反・独禁法違反リスクの早期発見不可能。</div>
+            <div style="margin-top: 15px; padding: 15px; background: #d1ecf1; border-radius: 5px; border-left: 4px solid #0c5460; color: #0c5460;">
+                <strong>✅ 解決策:</strong> Hubble・ContractS等の契約書管理SaaSで、全契約書をクラウド一元管理。全文検索・タグ付け・更新期限アラートで検索性向上。AI-OCRで紙契約も電子化。監査対応が数時間に短縮。GDPR・個人情報保護法対応のアクセス管理。
+            </div>
+        </div>
+
+        <!-- 業界トレンド -->
+        <div class="trend-box">
+            <div class="trend-title">📊 自動車業界の最新トレンド・課題</div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🔋 電動化(EV)シフト:</strong> 2024年はEV需要が巡航速度に。中国BYD等が急成長。日本メーカーはHV強いがEVで出遅れ。デンソー・アイシン等は電動化部品に注力(売上19~66%増)。
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🇨🇳 中国市場の苦戦:</strong> ホンダ35%減、日産・マツダ・三菱も減少。中国EVメーカー(BYD、ジーリー等)の台頭で日本車シェア低下。長期化見込み。
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🏭 認証不正問題:</strong> 2023年ダイハツ、2024年豊田自動織機で認証不正。品質管理・コンプライアンス強化が急務。デンソー・アイシンも品質費用計上。
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🔀 商用車統合:</strong> いすゞ+UDトラックス(2027年)、日野+三菱ふそう(2026年)で再編加速。規模拡大でEV・自動運転対応。
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🏪 ディーラー再編:</strong> 店舗数減少(人口減・若年層の車離れ)。トヨタは直営販社を地場へ譲渡。DX化・オンライン販売推進。サブスク・リース拡大。
+            </div>
+            <div style="padding: 10px 0; border-bottom: 1px solid #ecf0f1;">
+                <strong>🤝 下請法・独禁法対応:</strong> Tier1-Tier2/3間の取引適正化が課題。下請法違反(支払遅延・不当返品等)のリスク。公正取引委員会の監視強化。
+            </div>
+            <div style="padding: 10px 0;">
+                <strong>🌐 サプライチェーンDX:</strong> 発注・契約・請求書の電子化推進。EDI(電子データ交換)からAPIへ移行。ブロックチェーンでサプライチェーン透明化。
+            </div>
+        </div>
+
+        <!-- まとめ -->
+        <div style="background: white; padding: 30px; border-radius: 10px; margin: 30px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h2 style="border: none; padding: 0; margin-bottom: 20px;">📌 まとめ</h2>
+            <div style="line-height: 2; font-size: 1.05em;">
+                <p style="margin-bottom: 15px;">
+                    日本の自動車・輸送機器業界は、<strong>OEM(完成車メーカー)を頂点とする7層構造</strong>で、約82兆円の売上・558万人の雇用を生む日本最大の基幹産業です。
+                </p>
+                <p style="margin-bottom: 15px;">
+                    トヨタを筆頭に、系列約6,000社のサプライチェーンが緊密に連携。<strong>Tier1(デンソー・アイシン等)</strong>が基幹部品、<strong>Tier2/3</strong>が加工・素材を供給し、<strong>全国1.8万店のディーラー</strong>が販売・アフターサービスを担います。
+                </p>
+                <p style="margin-bottom: 15px;">
+                    業界では<strong>年間数十万件の契約書</strong>(取引基本契約・発注書・NDA・売買契約等40種類以上)が発生。紙運用による非効率・リスクが深刻です。
+                </p>
+                <p style="margin-bottom: 15px; font-weight: bold; color: #27ae60;">
+                    ✅ <strong>電子契約</strong>で契約締結を数時間に短縮、<strong>AIレビュー</strong>で不利条項を自動検出、<strong>契約管理SaaS</strong>で全契約を一元管理することで、業界全体のDXを推進できます。
+                </p>
+                <p>
+                    今後は、<strong>EV化・中国市場対応・品質管理強化・商用車統合・ディーラーDX</strong>が業界の主要課題となります。
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 30px; background: #ecf0f1; border-radius: 10px; margin-top: 30px;">
+            <p style="font-size: 0.9em; color: #7f8c8d;">
+                <strong>作成日:</strong> 2026年2月10日<br>
+                <strong>データソース:</strong> 各社決算資料、日本自動車工業会、日本自動車販売協会連合会、業界レポート等<br>
+                <strong>注:</strong> 本資料は公開情報に基づく概要です。詳細は各社・各団体の公式情報をご確認ください。
+            </p>
+        </div>
+    </div>
+</body>
+</html>
